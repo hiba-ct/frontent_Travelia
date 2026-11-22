@@ -15,14 +15,14 @@ export default function Header() {
           <Nav className="mx-auto gap-3 fw-medium ">
             <Nav.Link style={{ color:"white" }}  as={Link} to="/">Home</Nav.Link>
             <Nav.Link style={{ color:"white" }} as={Link} to="/tour/velouria-monte-sienna">Tours</Nav.Link>
-            <Nav.Link style={{ color:"white" }} as={Link} to="/destination/italy">Destinations</Nav.Link>
+            <Nav.Link style={{ color:"white" }} as={Link} to="/destinations">Destinations</Nav.Link>
           </Nav>
           <div className="d-flex align-items-center gap-3">
             <div  className="d-none d-xl-block text-end small">
               <span style={{ color:"white" }}  className="d-block color-white">Let's Talk!</span>
               <strong style={{ color:"white" }}>info@company.com</strong>
             </div>
-            <Link to="/destination/italy" className="btn btn-dark px-4 py-2 fw-semibold">
+            <Link to="/destinations" className="btn btn-dark px-4 py-2 fw-semibold">
               EXPLORE TRIP
             </Link>
           </div>
