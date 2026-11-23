@@ -1,30 +1,43 @@
-
-const API_URL =
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:5000/api";
+import api from "./api";
 
 // GET all tourist places
 export const getDestinations = async () => {
-  const response = await fetch(`${API_URL}/tourist-places`);
+  try {
+    const response = await api.get("/tourist-places");
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch tourist places");
+    return response.data.data || response.data.places || [];
+  } catch (error) {
+    console.error(
+      "Get destinations error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
-
-  const result = await response.json();
-
-  return result.data || [];
 };
 
 // GET all travel packages
 export const getTravelPackages = async () => {
-  const response = await fetch(`${API_URL}/travels`);
+  try {
+    const response = await api.get("/travels");
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch travel packages");
+    return response.data.travels || response.data.data || [];
+  } catch (error) {
+    console.error(
+      "Get travel packages error:",
+      error.response?.data || error.message
+    );
+    throw error;
   }
+};
 
-  const result = await response.json();
+// GET single travel package
+export const getTravelPackageById = async (id) => {
+  try {
+    const response = await api.get(`/travels/${id}`);
 
-  return result.travels || result.data || [];
+    return response.data.travel;
+  } catch (error) {
+    console.error("Get travel package error:", error);
+    throw error;
+  }
 };

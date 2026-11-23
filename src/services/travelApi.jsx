@@ -1,24 +1,21 @@
+import api from "./api";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-
+// GET all travel packages
 export const getTravelPackages = async () => {
   try {
-    const response = await fetch(`${API_URL}/travels`);
+    const response = await api.get("/travels");
 
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`);
-    }
+    console.log("Travel API Response:", response.data);
 
-    const result = await response.json();
-
-    console.log('Travel API Response:', result);
-
-    // IMPORTANT: Backend returns travels, not data
-    return result.travels || [];
+    // Backend returns { success, count, travels }
+    return response.data.travels || [];
 
   } catch (error) {
-    console.error('Get travel packages error:', error);
+    console.error(
+      "Get travel packages error:",
+      error.response?.data || error.message
+    );
+
     throw error;
   }
 };
