@@ -3,11 +3,11 @@ import React, { useEffect, useState } from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
-import ArrowButton from '../common/ArrowButton';
-
-
+import ArrowButton from '../common/ArrowButton.jsx';
 import '../../assets/styles/recommended-trips.css';
-import { getTravelPackages } from '../../services/travelApi';
+import { getTravelPackages } from '../../services/travelApi.js';
+
+
 
 
 const DEFAULT_IMAGE =
@@ -21,26 +21,22 @@ function RecommendedTripCard({ trip }) {
       return new Intl.NumberFormat('en-IN', {
         style: 'currency',
         currency: trip.currency || 'INR',
-        maximumFractionDigits: 0
+        maximumFractionDigits: 0,
       }).format(Number(trip.price) || 0);
     } catch {
       return `${trip.currency || 'INR'} ${trip.price}`;
     }
   };
 
-  const image = trip.image || DEFAULT_IMAGE;
-
   return (
     <div className="recommended-trip-card">
-
-      {/* Destination Image */}
       <Link
-        to={`/tours/${trip._id}`}
+    to={`/tours/${trip._id}`}
         className="recommended-trip-image-link"
       >
         <div className="recommended-trip-image">
           <img
-            src={image}
+            src={trip.image || DEFAULT_IMAGE}
             alt={trip.title}
             loading="lazy"
             onError={(e) => {
@@ -50,11 +46,9 @@ function RecommendedTripCard({ trip }) {
         </div>
       </Link>
 
-      {/* Card Content */}
       <div className="recommended-trip-content">
-
         <Link
-          to={`/tours/${trip._id}`}
+        to={`/tours/${trip._id}`}
           className="recommended-trip-name"
         >
           {trip.title}
@@ -66,9 +60,7 @@ function RecommendedTripCard({ trip }) {
 
         <div className="recommended-trip-divider" />
 
-        {/* Trip Information */}
         <div className="recommended-trip-info">
-
           <span>
             <i className="bi bi-calendar3"></i>
             {duration} Days
@@ -83,60 +75,55 @@ function RecommendedTripCard({ trip }) {
             <i className="bi bi-globe"></i>
             {trip.country}
           </span>
-
         </div>
 
         <div className="recommended-trip-divider" />
 
-        {/* Price and Button */}
         <div className="recommended-trip-footer">
-
           <div className="recommended-trip-price">
             <small>Starting From</small>
             <strong>{formatPrice()}</strong>
           </div>
 
           <Link
-            to={`/tours/${trip._id}`}
+          to={`/tours/${trip._id}`}
             className="recommended-view-btn"
           >
             View Tour
           </Link>
-
         </div>
-
       </div>
     </div>
   );
 }
 
 export default function RecommendedTripsSection() {
-
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch packages from Admin backend
   useEffect(() => {
-
     const fetchTrips = async () => {
       try {
         setLoading(true);
         setError('');
 
+        // Get ALL travel packages from admin backend
         const data = await getTravelPackages();
 
-        // Display only active packages
-        const activeTrips = data.filter(
-          trip => trip.status === 'Active'
-        );
+        // Show only active packages
+      const activeTrips = data.filter(
+  (trip) =>
+    String(trip.status).toLowerCase() === 'active'
+);
 
-        setTrips(activeTrips);
-
+// Show only 8 packages on Home page
+setTrips(activeTrips.slice(0, 3));
       } catch (err) {
         console.error('Travel packages error:', err);
+
         setError(
-          'Unable to load travel packages. Please try again later.'
+          'Unable to load travel packages. Please try again.'
         );
       } finally {
         setLoading(false);
@@ -144,13 +131,10 @@ export default function RecommendedTripsSection() {
     };
 
     fetchTrips();
-
   }, []);
 
   return (
     <section className="recommended-trips-section">
-
-      {/* Decorative Flight Path */}
       <div className="trips-flight-path">
         <span className="flight-plane flight-plane-one">
           <i className="bi bi-airplane-fill"></i>
@@ -162,34 +146,24 @@ export default function RecommendedTripsSection() {
       </div>
 
       <Container className="recommended-trips-container">
-
-        {/* Section Heading */}
         <div className="recommended-trips-heading">
-
           <span className="recommended-trips-subtitle">
             Best Tours
           </span>
 
-          <h2>
-            Recommended Trips For Your
-          </h2>
-
+          <h2>Recommended Trips For Your</h2>
         </div>
 
-        {/* Loading */}
         {loading && (
           <div className="text-center py-5">
             <div
               className="spinner-border text-primary"
               role="status"
             />
-            <p className="mt-3">
-              Loading travel packages...
-            </p>
+            <p className="mt-3">Loading travel packages...</p>
           </div>
         )}
 
-        {/* Error */}
         {!loading && error && (
           <div className="text-center py-5">
             <p className="text-danger">{error}</p>
@@ -203,23 +177,16 @@ export default function RecommendedTripsSection() {
           </div>
         )}
 
-        {/* Empty */}
         {!loading && !error && trips.length === 0 && (
           <div className="text-center py-5">
             <h4>No travel packages available</h4>
-            <p>
-              New travel packages will appear here soon.
-            </p>
+            <p>New travel packages will appear here soon.</p>
           </div>
         )}
 
-        {/* Dynamic Trip Cards */}
         {!loading && !error && trips.length > 0 && (
-
           <Row className="recommended-trips-grid">
-
             {trips.map((trip) => (
-
               <Col
                 lg={4}
                 md={6}
@@ -230,22 +197,17 @@ export default function RecommendedTripsSection() {
               >
                 <RecommendedTripCard trip={trip} />
               </Col>
-
             ))}
-
           </Row>
-
         )}
 
-        {/* Bottom View Tour Button */}
-        {!loading && trips.length > 0 && (
+        {!loading && !error && trips.length > 0 && (
           <div className="recommended-trips-button">
-            <ArrowButton to="/destinations">
+            <ArrowButton to="/recommended-trips">
               View Tour
             </ArrowButton>
           </div>
         )}
-
       </Container>
     </section>
   );

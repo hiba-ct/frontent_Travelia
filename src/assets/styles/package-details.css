@@ -1,0 +1,144 @@
+/* =====================================
+   PACKAGE DETAILS PAGE
+===================================== */
+
+.package-details-page {
+  background-color: #ffffff;
+  color: #171717;
+}
+
+.package-title {
+  font-family: Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: #171717;
+}
+
+.package-section-heading {
+  font-family: Georgia, serif;
+  color: #171717;
+}
+
+/* Main Package Image */
+.package-image-wrapper {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #efe7de;
+  background-color: #f8f9fa;
+}
+
+.package-main-image {
+  display: block;
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.package-image-wrapper:hover .package-main-image {
+  transform: scale(1.03);
+}
+
+/* 4-Card Specs Grid */
+.package-info-card {
+  height: 100%;
+  padding: 22px 14px;
+  border: 1px solid #f0e6dc;
+  border-radius: 16px;
+  text-align: center;
+  background-color: #fdfbf8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.package-info-card:hover {
+  transform: translateY(-4px);
+  border-color: #ed7546;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.package-info-card i {
+  display: block;
+  color: #ed7546;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.package-info-card small {
+  display: block;
+  color: #6c757d;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.package-info-card strong {
+  display: block;
+  font-size: 15px;
+  color: #171717;
+}
+
+/* Description & Destination Summary */
+.package-description {
+  color: #555555;
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+.package-destination-box {
+  background-color: #fdf9f5;
+  border: 1px solid #f0e6dc;
+}
+
+.package-meta-item {
+  background-color: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #f1ece6;
+}
+
+/* Sticky Booking Sidebar */
+.package-booking-card {
+  position: sticky;
+  top: 100px;
+  padding: 28px;
+  border: 1px solid #f0e6dc;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;
+}
+
+.package-booking-card h2 {
+  font-size: 32px;
+}
+
+.package-book-btn {
+  background-color: #ffd60a !important;
+  border-color: #ffd60a !important;
+  color: #171717 !important;
+  letter-spacing: 0.4px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.package-book-btn:hover {
+  background-color: #ed7546 !important;
+  border-color: #ed7546 !important;
+  color: #ffffff !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+  .package-booking-card {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .package-main-image {
+    height: 270px;
+  }
+
+  .package-booking-card {
+    padding: 22px;
+  }
+}

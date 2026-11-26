@@ -1,0 +1,169 @@
+
+.travelia-header {
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 15px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.travelia-logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #087f8c;
+  text-decoration: none;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.header-nav a:hover {
+  color: #087f8c;
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.login-btn {
+  color: #087f8c;
+  border-color: #087f8c;
+  background: white;
+}
+
+.login-btn:hover {
+  background: #087f8c;
+  color: white;
+}
+
+.register-btn {
+  color: white;
+  background: #087f8c;
+  border-color: #087f8c;
+}
+
+.register-btn:hover {
+  background: #05636d;
+  border-color: #05636d;
+}
+
+.logout-btn {
+  color: white;
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.logout-btn:hover {
+  background: #b02a37;
+  border-color: #b02a37;
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .header-auth {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .header-nav {
+    gap: 10px;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+  }
+
+  .auth-btn {
+    padding: 8px 12px;
+  }
+}
+
+/* Header Authentication Buttons Home page */
+
+.header-auth-btn {
+  display: inline-block;
+  padding: 9px 17px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.login-btn {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.login-btn:hover {
+  background: #ffffff;
+  color: #087f8c;
+}
+
+.register-btn {
+  background: #ffffff;
+  color: #087f8c;
+}
+
+.register-btn:hover {
+  background: #087f8c;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.logout-btn {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: #dc3545;
+}
+
+.logout-btn:hover {
+  background: #b02a37;
+  color: #ffffff;
+}

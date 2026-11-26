@@ -15,13 +15,15 @@ import "../../assets/styles/featured-destinations.css";
 
 const DEFAULT_IMAGE =
   "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900";
+  const truncateDescription = (description, maxLength = 100) => {
+  if (!description) return "Discover this beautiful destination.";
 
-const slugify = (name) =>
-  name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  if (description.length <= maxLength) return description;
+
+  return description.slice(0, maxLength).trimEnd() + "...";
+};
+
+
 
 export default function FeaturedDestinations() {
 
@@ -265,48 +267,37 @@ export default function FeaturedDestinations() {
                   className={`fd-col fd-col--${col.type}`}
                   style={{ "--i": i }}
                 >
+{col.items.map((place) => (
+  <Link
+    key={place._id}
+    to={`/destination/${place._id}`}
+    state={{ destination: place }}
+    className="fd-card"
+    draggable={false}
+  >
+    <img
+      src={place.image || DEFAULT_IMAGE}
+      alt={place.name}
+      draggable={false}
+      loading="lazy"
+      onError={(e) => {
+        e.currentTarget.src = DEFAULT_IMAGE;
+      }}
+    />
 
-                  {col.items.map((place) => {
+    <div className="fd-label">
+      <div className="fd-label-content">
+        <h4>{place.name}</h4>
 
-                    const slug = slugify(place.name);
+        <p>
+          {truncateDescription(place.description, 100)}
+        </p>
+      </div>
 
-                    return (
-
-                      <Link
-                        key={place._id}
-                        to={`/destination/${slug}`}
-                        state={{ destination: place }}
-                        className="fd-card"
-                        draggable={false}
-                      >
-
-                        <img
-                          src={place.image || DEFAULT_IMAGE}
-                          alt={place.name}
-                          draggable={false}
-                          loading="lazy"
-
-                          onError={(e) => {
-                            e.currentTarget.src = DEFAULT_IMAGE;
-                          }}
-                        />
-
-                        <span className="fd-label">
-
-                          {place.name}
-
-                          <i
-                            className="bi bi-chevron-right"
-                            aria-hidden="true"
-                          />
-
-                        </span>
-
-                      </Link>
-
-                    );
-
-                  })}
+      <i className="bi bi-chevron-right" aria-hidden="true" />
+    </div>
+  </Link>
+))}
 
                 </div>
 

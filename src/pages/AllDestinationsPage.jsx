@@ -12,12 +12,6 @@ import { getDestinations } from "../services/destinationApi.js";
 const DEFAULT_IMAGE =
   "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900";
 
-const slugify = (name) =>
-  name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 export default function AllDestinationsPage() {
 
@@ -152,10 +146,11 @@ export default function AllDestinationsPage() {
                 >
 
                   <Link
-                    to={`/destination/${slugify(dest.name)}`}
+                    to={`/destination/${dest._id}`}
                     state={{ destination: dest }}
                     className="text-decoration-none"
                   >
+
 
                     <div className="destination-card position-relative rounded-4 overflow-hidden shadow-sm">
 

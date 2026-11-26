@@ -1,33 +1,77 @@
-// src/components/Header.jsx
-import { Link } from "react-router-dom";
-import { Container, Navbar, Nav } from "react-bootstrap";
-import logo from "../assets/images/hero/logo.svg";
 
-export default function Header() {
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import "../assets/styles/Header.css"; // Import the CSS file for styling
+
+function Header() {
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem("token")
+  );
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const updateAuth = () => {
+      setIsLoggedIn(!!localStorage.getItem("token"));
+    };
+
+    window.addEventListener("storage", updateAuth);
+    window.addEventListener("authChanged", updateAuth);
+
+    return () => {
+      window.removeEventListener("storage", updateAuth);
+      window.removeEventListener("authChanged", updateAuth);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setIsLoggedIn(false);
+    window.dispatchEvent(new Event("authChanged"));
+
+    navigate("/", { replace: true });
+  };
+
   return (
-    <Navbar bg="dark" expand="lg" className="py-3 shadow-sm sticky-top">
-      <Container>
-         <Navbar.Brand as={Link} to="/">
-                <img src={logo} alt="Travlia" height="34" />
-              </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-nav" />
-        <Navbar.Collapse id="main-nav">
-          <Nav className="mx-auto gap-3 fw-medium ">
-            <Nav.Link style={{ color:"white" }}  as={Link} to="/">Home</Nav.Link>
-            <Nav.Link style={{ color:"white" }} as={Link} to="/tour/velouria-monte-sienna">Tours</Nav.Link>
-            <Nav.Link style={{ color:"white" }} as={Link} to="/destinations">Destinations</Nav.Link>
-          </Nav>
-          <div className="d-flex align-items-center gap-3">
-            <div  className="d-none d-xl-block text-end small">
-              <span style={{ color:"white" }}  className="d-block color-white">Let's Talk!</span>
-              <strong style={{ color:"white" }}>info@company.com</strong>
-            </div>
-            <Link to="/destinations" className="btn btn-dark px-4 py-2 fw-semibold">
-              EXPLORE TRIP
-            </Link>
-          </div>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="travelia-header">
+      <div className="header-container">
+        <Link to="/" className="travelia-logo">
+          Travelia
+        </Link>
+
+        <nav className="header-nav">
+          <Link to="/">Home</Link>
+          <Link to="/destinations">Destinations</Link>
+          <Link to="/tours">Tours</Link>
+        </nav>
+
+        <div className="header-auth">
+          {isLoggedIn ? (
+            <>
+              <button
+                className="auth-btn logout-btn"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="auth-btn login-btn">
+                Login
+              </Link>
+
+              <Link to="/register" className="auth-btn register-btn">
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
   );
 }
+
+export default Header;
